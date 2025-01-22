@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Questionnaire</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #2c2f33;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #23272a;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      color: #b9bbbe;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: #36393f;
+      border-radius: 10px;
+    }
+
+    .progress-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background-color: #40444b;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0;
+      background-color: #7289da;
+    }
+
+    .progress-text {
+      margin-top: 0.5rem;
+      text-align: right;
+      font-size: 0.9rem;
+    }
+
+    .question {
+      margin-bottom: 2rem;
+    }
+
+    .question h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .question textarea {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      border: 1px solid #40444b;
+      border-radius: 5px;
+      background-color: #2c2f33;
+      color: #ffffff;
+      resize: none;
+      height: 120px;
+    }
+
+    .navigation-buttons button {
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .prev-button {
+      background-color: #5865f2;
+      color: #ffffff;
+    }
+
+    .prev-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .next-button {
+      background-color: #43b581;
+      color: #ffffff;
+    }
+
+    #book-container {
+      display: none;
+    }
+
+    #page-content {
+      margin: 1rem 0;
+      padding: 1.5rem;
+      background-color: #2c2f33;
+      border-radius: 5px;
+    }
+
+    #editor {
+      display: none;
+      width: 100%;
+      height: 200px;
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid #5865f2;
+      background-color: #2c2f33;
+      color: #ffffff;
+    }
+
+    .edit-button {
+      background-color: #faa61a;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Interactive Questionnaire</h1>
+    <p>Answer the questions to create your personalized book.</p>
+  </header>
+
+  <main>
+    <!-- Questionnaire Section -->
+    <form id="questions-form">
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress"></div>
+        </div>
+        <div class="progress-text">1 / 5</div>
+      </div>
+
+      <div class="question">
+        <h2 id="question-title">What is the name of the person?</h2>
+        <textarea id="answer-input" placeholder="Type your answer here..."></textarea>
+      </div>
+
+      <div class="navigation-buttons">
+        <button type="button" class="prev-button" id="prev-button" disabled>Previous</button>
+        <button type="button" class="next-button" id="next-button">Next</button>
+      </div>
+    </form>
+
+    <!-- Generated Book Section -->
+    <div id="book-container">
+      <div id="pagination-container">
+        <div id="page-content"></div>
+        <textarea id="editor"></textarea>
+        <div class="navigation-buttons">
+          <button id="prev-page" class="prev-button">Previous Page</button>
+          <button id="next-page" class="next-button">Next Page</button>
+          <button id="edit-toggle" class="edit-button">Edit Page</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Interactive Questionnaire</p>
+  </footer>
+
+  <script>
+    const questions = [
+      "What is the name of the person?",
+      "What is your relationship with this person?",
+      "What are the key events in their life?",
+      "What are their unique qualities or personality traits?",
+      "What theme should the book have?",
+    ];
+
+    const answers = {};
+    let currentQuestionIndex = 0;
+    let generatedPages = [];
+    let currentPageIndex = 0;
+
+    const questionTitle = document.getElementById("question-title");
+    const answerInput = document.getElementById("answer-input");
+    const prevButton = document.getElementById("prev-button");
+    const nextButton = document.getElementById("next-button");
+    const progressBar = document.querySelector(".progress");
+    const progressText = document.querySelector(".progress-text");
+    const pageContent = document.getElementById("page-content");
+    const editor = document.getElementById("editor");
+    const bookContainer = document.getElementById("book-container");
+    const questionsForm = document.getElementById("questions-form");
+
+    function loadQuestion(index) {
+      if (index < 0 || index >= questions.length) return;
+
+      answers[currentQuestionIndex] = answerInput.value.trim();
+      currentQuestionIndex = index;
+      questionTitle.textContent = questions[currentQuestionIndex];
+      answerInput.value = answers[currentQuestionIndex] || "";
+
+      const progressPercentage = ((currentQuestionIndex + 1) / questions.length) * 100;
+      progressBar.style.width = `${progressPercentage}%`;
+      progressText.textContent = `${currentQuestionIndex + 1} / ${questions.length}`;
+
+      prevButton.disabled = currentQuestionIndex === 0;
+      nextButton.textContent = currentQuestionIndex === questions.length - 1 ? "Finish" : "Next";
+    }
+
+    function generateBook() {
+      const bookContent = Object.values(answers).join(" ");
+      generatedPages = splitIntoPages(bookContent, 1000); // Adjust page size
+      loadPage(0);
+      questionsForm.style.display = "none";
+      bookContainer.style.display = "block";
+    }
+
+    function splitIntoPages(text, pageSize) {
+  const pages = [];
+  let start = 0;
+
+  while (start < text.length) {
+    // Find the next split point based on pageSize
+    let end = Math.min(start + pageSize, text.length);
+
+    // Ensure we don't split in the middle of a word
+    if (end < text.length && text[end] !== " ") {
+      const lastSpace = text.lastIndexOf(" ", end);
+      if (lastSpace > start) {
+        end = lastSpace;
+      }
+    }
+
+    // Push the current page text
+    pages.push(text.slice(start, end).trim());
+
+    // Move the start index forward
+    start = end + 1;
+  }
+
+  return pages;
+}
+
+
+    function loadPage(index) {
+      if (index < 0 || index >= generatedPages.length) return;
+      currentPageIndex = index;
+      pageContent.textContent = generatedPages[currentPageIndex];
+      prevPage.disabled = currentPageIndex === 0;
+      nextPage.disabled = currentPageIndex === generatedPages.length - 1;
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (currentQuestionIndex === questions.length - 1) {
+        answers[currentQuestionIndex] = answerInput.value.trim();
+        generateBook();
+      } else {
+        loadQuestion(currentQuestionIndex + 1);
+      }
+    });
+
+    prevButton.addEventListener("click", () => loadQuestion(currentQuestionIndex - 1));
+
+    const prevPage = document.getElementById("prev-page");
+    const nextPage = document.getElementById("next-page");
+    const editToggle = document.getElementById("edit-toggle");
+
+    prevPage.addEventListener("click", () => loadPage(currentPageIndex - 1));
+    nextPage.addEventListener("click", () => loadPage(currentPageIndex + 1));
+
+    editToggle.addEventListener("click", () => {
+      if (editor.style.display === "none") {
+        editor.value = generatedPages[currentPageIndex];
+        editor.style.display = "block";
+        pageContent.style.display = "none";
+        editToggle.textContent = "Save Changes";
+      } else {
+        generatedPages[currentPageIndex] = editor.value;
+        loadPage(currentPageIndex);
+        editor.style.display = "none";
+        pageContent.style.display = "block";
+        editToggle.textContent = "Edit Page";
+      }
+    });
+
+    loadQuestion(0);
+  </script>
+</body>
+</html>

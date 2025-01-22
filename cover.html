@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>comabooks - Cover</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="cover-view">
+        <!-- Main content area -->
+        <div class="main-content">
+          <div class="cover-container">
+            <div class="cover-form">
+              <!-- Back button -->
+              <button class="back-btn">‹‹</button>
+
+              <div class="form-group">
+                <label>Your full name</label>
+                <input
+                  type="text"
+                  class="cover-input"
+                  placeholder="Write your answer..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Mother's full name</label>
+                <input
+                  type="text"
+                  class="cover-input"
+                  placeholder="Write your answer..."
+                />
+                <div class="checkbox-group">
+                  <input type="checkbox" id="hideOnCover" />
+                  <label for="hideOnCover">Don't show on cover</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Book title</label>
+                <input
+                  type="text"
+                  class="cover-input"
+                  placeholder="Write your answer..."
+                />
+              </div>
+
+              <div class="pattern-grid">
+                <div class="pattern-item">
+                  <img src="./images/pattern-roses.jpg" alt="Pattern 1" />
+                </div>
+                <div class="pattern-item">
+                  <img src="./images/pattern-brown.jpg" alt="Pattern 2" />
+                </div>
+                <div class="pattern-item">
+                  <img src="./images/pattern-cherry.jpg" alt="Pattern 3" />
+                </div>
+                <div class="pattern-item">
+                  <img src="./images/pattern-almond.jpg" alt="Pattern 4" />
+                </div>
+                <div class="pattern-item">
+                  <img src="./images/pattern-waves.jpg" alt="Pattern 5" />
+                </div>
+                <div class="pattern-item">
+                  <img src="./images/pattern-sage.jpg" alt="Pattern 6" />
+                </div>
+              </div>
+
+              <button class="save-btn">Save</button>
+            </div>
+
+            <div class="cover-preview">
+              <div class="book-cover">
+                <img
+                  id="selectedPattern"
+                  src="./images/pattern-roses.jpg"
+                  alt="Selected Pattern"
+                />
+                <div class="cover-text">
+                  <h1 id="bookTitlePreview"></h1>
+                  <div class="names-container">
+                    <p id="namePreview"></p>
+                    <p id="motherNamePreview"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="cover.js"></script>
+  </body>
+</html>

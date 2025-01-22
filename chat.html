@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Book Generator</title>
+    <link rel="stylesheet" href="chat.css" />
+  </head>
+  <body>
+    <div class="chat-container">
+      <h1>Generate a Personalized Book</h1>
+      <form id="questions-form">
+        <label for="name">What is the person's name?</label>
+        <input type="text" id="name" placeholder="Enter the name" required />
+
+        <label for="relationship">What is your relationship?</label>
+        <input
+          type="text"
+          id="relationship"
+          placeholder="e.g., Friend, Parent, etc."
+          required
+        />
+
+        <label for="events">What are the key events in their life?</label>
+        <textarea
+          id="events"
+          placeholder="Describe major events..."
+          required
+        ></textarea>
+
+        <label for="traits">What are their unique traits or qualities?</label>
+        <textarea
+          id="traits"
+          placeholder="Describe personality traits..."
+          required
+        ></textarea>
+
+        <label for="theme">What is the book's theme?</label>
+        <input type="text" id="theme" placeholder="e.g., Inspirational" />
+
+        <button type="submit">Generate Book</button>
+      </form>
+
+      <div id="pagination-container" style="display: none;">
+        <h2>Your AI-Generated Book</h2>
+        <div class="page-container">
+          <div id="page-content"></div>
+          <textarea id="editor" style="display: none;"></textarea>
+        </div>
+        <div class="pagination-controls">
+          <button id="prev-page" disabled>Previous</button>
+          <button id="next-page" disabled>Next</button>
+          <button id="edit-toggle">Edit Page</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="chat.js"></script>
+  </body>
+</html>

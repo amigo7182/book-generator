@@ -1,0 +1,497 @@
+/* Global Styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  color: #333;
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Header Styles */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  font-weight: bold;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #000;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.cta-buttons a {
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.get-started {
+  background-color: #ff6600;
+  color: #fff;
+}
+
+.get-started:hover {
+  background-color: #e65c00;
+}
+
+.contact-us {
+  border: 2px solid #ff6600;
+  color: #ff6600;
+  background-color: transparent;
+}
+
+.contact-us:hover {
+  background-color: #ff6600;
+  color: #fff;
+}
+
+/* Instagram Logo */
+.nav-links .instagram-button {
+  display: flex;
+  align-items: center;
+  margin-right: 15px;
+}
+
+.nav-links .instagram-button img {
+  width: 30px;
+  height: 30px;
+}
+
+/* Main Section Styles */
+.main-section {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #fff;
+}
+
+.main-section h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.main-section p {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  color: #666;
+}
+
+.action-buttons button {
+  background-color: #ff6600;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-right: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.action-buttons button:last-child {
+  background-color: transparent;
+  border: 2px solid #ff6600;
+  color: #ff6600;
+}
+
+.action-buttons button:hover {
+  background-color: #e65c00;
+  color: #fff;
+}
+
+/* Features Library Section */
+.features-library-section {
+  padding: 50px 20px;
+  background-color: #fff;
+}
+
+.features-library-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features-library-text {
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+}
+
+.features-library-text ul {
+  list-style: none;
+  padding: 0;
+}
+
+.features-library-text ul li {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.features-library-text ul li strong {
+  font-size: 1.2rem;
+  color: #000;
+}
+
+.features-library-image {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+  text-align: right;
+}
+
+.features-library-image img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* CTA Card Section */
+.cta-card-section {
+  background-color: #fafafa;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cta-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 800px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-card:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 165, 90, 0.2),
+    rgba(255, 235, 175, 0.2)
+  );
+  z-index: -1;
+  transform: rotate(-2deg) translateY(20px);
+  border-radius: 12px;
+}
+
+.cta-card h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.cta-card p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.cta-button {
+  text-decoration: none;
+  background-color: #ff6600;
+  color: #fff;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button:hover {
+  background-color: #e65c00;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Personalized Book Section */
+.personalized-book-section {
+  background-color: #eaf5e0;
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.personalized-book-container {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 700px;
+  text-align: center;
+}
+
+.personalized-book-container h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.personalized-book-container p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.start-creating-button {
+  background-color: #ff6600;
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.start-creating-button:hover {
+  background-color: #e65c00;
+}
+/* Steps Section */
+.steps-section {
+  background-color: #fdfdfd;
+  padding: 50px 20px;
+}
+
+.steps-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.steps-text {
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+.steps-text h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.steps-text p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.start-button {
+  background-color: #ff6600;
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.start-button:hover {
+  background-color: #e65c00;
+}
+
+.steps-cards {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.step-card {
+  position: relative;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.white-card {
+  background-color: #fff;
+}
+
+.orange-card {
+  background-color: #f9dcc4;
+}
+
+.step-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.step-card p {
+  font-size: 1rem;
+  color: #555;
+}
+
+.step-number {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000;
+  opacity: 0.7;
+}
+/* Footer Section */
+.footer {
+  background-color: #fff;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #333;
+  border-top: 1px solid #ddd;
+}
+
+.footer a {
+  text-decoration: none;
+  color: #555;
+  margin: 0 10px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #000;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.footer hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 15px 0;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #666;
+  flex: 1;
+  text-align: left;
+}
+
+.footer-links {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+  justify-content: center;
+}
+
+.instagram-icon img {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.instagram-icon:hover img {
+  transform: scale(1.2);
+}
+/* Button Styles */
+.button {
+  display: inline-block;
+  background-color: #ff6600;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: #e65c00;
+}
+
+.button-outline {
+  display: inline-block;
+  background-color: transparent;
+  color: #ff6600;
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 2px solid #ff6600;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.button-outline:hover {
+  background-color: #ff6600;
+  color: #fff;
+}

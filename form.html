@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Questionnaire</title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body>
+  <header>
+    <h1>Interactive Questionnaire</h1>
+    <p>Answer the questions to create your personalized book.</p>
+  </header>
+
+  <main>
+    <!-- Relationship Selection Section -->
+    <form id="relationship-form" class="form-container">
+      <h2 class="form-title">Select your relationship with the person:</h2>
+      <div class="dropdown-container">
+        <select id="relationship-select" class="dropdown">
+          <option value="">--Select Relationship--</option>
+          <option value="mother">Mother</option>
+          <option value="father">Father</option>
+          <option value="brother">Brother</option>
+          <option value="sister">Sister</option>
+          <option value="friend">Friend</option>
+          <option value="daughter">Daughter</option>
+          <option value="son">Son</option>
+          <option value="grandfather">Grandfather</option>
+          <option value="grandmother">Grandmother</option>
+          <option value="husband">Husband</option>
+          <option value="wife">Wife</option>
+          <option value="girlfriend">Girlfriend</option>
+          <option value="boyfriend">Boyfriend</option>
+        </select>
+      </div>
+      <button type="button" id="start-questionnaire" class="start-button">Start</button>
+    </form>
+
+    <!-- Questionnaire Section -->
+    <form id="questions-form" style="display: none;">
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress"></div>
+        </div>
+        <div class="progress-text">1 / 5</div>
+      </div>
+
+      <div class="question">
+        <h2 id="question-title"></h2>
+        <textarea id="answer-input" placeholder="Type your answer here..."></textarea>
+      </div>
+
+      <div class="navigation-buttons">
+        <button type="button" class="prev-button" id="prev-button" disabled>Previous</button>
+        <button type="button" class="next-button" id="next-button">Next</button>
+      </div>
+    </form>
+
+    <!-- Generated Book Section -->
+ <!-- Generated Book Section -->
+<div id="book-container" style="display: none;">
+  <div id="page-content"></div>
+  <textarea id="editor" class="editor"></textarea>
+  <!-- Pagination Buttons -->
+  <div id="pagination-container">
+    <button id="prev-page" class="prev-button">Previous Page</button>
+    <button id="next-page" class="next-button">Next Page</button>
+    <button id="edit-toggle" class="edit-button">Edit Page</button>
+  </div>
+</div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Interactive Questionnaire</p>
+  </footer>
+
+  <script src="form.js"></script>
+</body>
+</html>

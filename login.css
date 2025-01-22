@@ -1,0 +1,79 @@
+/* styles.css */
+
+/* General Styling */
+body {
+    font-family: 'Della Robbia', serif;
+    background: #ffffff; /* Background gradient */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #ffffff;
+  }
+  
+  /* Container for the login form */
+  .login-container {
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+  }
+  
+  /* Brand Name */
+  .brand-name {
+    font-family: 'Della Robbia', serif;
+    text-decoration: none;
+    font-size: 1.8rem;
+    color: #000000;
+    position: absolute; /* Enables positioning */
+    top: 60px; /* Adjusts the distance from the top of the page */
+    left: 700px; /* Adjusts the distance from the left edge */
+  }
+  
+  /* Login Title */
+  .login-title {
+    font-family: 'Della Robbia', serif;
+    font-size: 1.5rem;
+    color: #000000;
+    position: absolute; /* Enables positioning */
+    top: 150px; /* Adjusts the distance from the top of the page */
+    left: 720px; /* Adjusts the distance from the left edge */
+  }
+  
+  /* Input Fields */
+  .input-field {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: none;
+    border-radius: 10px;
+    background-color: #efefef;
+    font-size: 1rem;
+    color: #333333;
+    width: 65%; /* Narrower */
+    height: 2rem; /* Taller */
+  }
+  
+  .input-field::placeholder {
+    color: #a8a8a8;
+  }
+  
+  /* Login Button */
+  .login-button {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    background-color: #000000;
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 70%; /* Narrower */
+    height: 3rem; /* Taller */
+  }
+  
+  .login-button:hover {
+    background-color: #333333;
+  }
+  

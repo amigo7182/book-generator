@@ -1,0 +1,650 @@
+:root {
+  --sidebar-bg: #1e2532;
+  --main-bg: #f5f5f5;
+  --card-bg: #1f2937;
+  --text-color: #ffffff;
+  --input-bg: #ffffff;
+  --button-color: #404b61;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--main-bg);
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 220px;
+  background-color: var(--sidebar-bg);
+  color: var(--text-color);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+}
+
+.progress-bar {
+  margin-bottom: 20px;
+}
+
+.progress-text {
+  color: var(--text-color);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.questions-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  margin: 10px -15px;
+  padding: 0 15px;
+  max-height: calc(100vh - 300px);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  font-weight: 300;
+}
+
+.questions-list::-webkit-scrollbar {
+  display: none;
+}
+
+.question-item {
+  padding: 12px 15px;
+  color: var(--text-color);
+  opacity: 0.8;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  margin: 4px 0;
+  height: 36px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  text-align: left;
+  padding: 0 15px;
+  max-width: 190px;
+}
+
+.question-item:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.question-item.active {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.15);
+  font-weight: 400;
+}
+
+.bottom-buttons {
+  margin-top: auto;
+  padding: 5px 0;
+}
+
+.sidebar-btn {
+  width: 100%;
+  padding: 8px 12px;
+  margin: 3px 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  text-align: center;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sidebar-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  opacity: 1;
+}
+
+.sidebar-btn:active {
+  transform: translateY(1px);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Main Content Styles */
+.main-content {
+  flex-grow: 1;
+  padding: 40px;
+  margin-left: 220px;
+  background-color: #f5f5f5;
+}
+
+.question-card {
+  max-width: 500px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  left: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.question-answer-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.question-section {
+  background: linear-gradient(to bottom right, #1f2937, #1a2333);
+  border-radius: 8px;
+  padding: 20px;
+  color: var(--text-color);
+}
+
+.answer-section {
+  background-color: var(--input-bg);
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.question-header {
+  font-size: 14px;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.question-text {
+  font-size: 18px;
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.answer-label {
+  color: #333;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.answer-input {
+  width: 100%;
+  min-height: 150px;
+  padding: 12px;
+  border: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #666;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.answer-input::placeholder {
+  color: #999;
+}
+
+.answer-input:focus {
+  outline: none;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #1f2937;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.save-btn:hover {
+  background-color: #283548;
+}
+
+/* Add these new styles for the progress bar */
+.progress-container {
+  margin-bottom: 20px;
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 2.5px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-text {
+  color: var(--text-color);
+  font-size: 12px;
+  opacity: 0.7;
+  text-align: left;
+  padding-left: 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--text-color);
+  border-radius: 2.5px;
+  transition: width 0.3s ease;
+}
+
+.navigation-arrows {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.nav-arrow {
+  background-color: #fff;
+  color: #333;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nav-arrow:hover:not(:disabled) {
+  background-color: #f5f5f5;
+}
+
+.nav-arrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #fff;
+}
+
+/* Add visual indicator for completed questions */
+.question-item.completed {
+  opacity: 1;
+  position: relative;
+}
+
+.question-item.completed::after {
+  content: "✓";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+}
+
+/* Preview section styles */
+.preview-section {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  width: 100%;
+}
+
+.preview-header {
+  color: #333;
+  margin-bottom: 16px;
+  font-size: 14px;
+  padding: 0 24px;
+}
+
+.book-preview {
+  display: flex;
+  justify-content: center;
+  padding: 25px;
+  background: linear-gradient(to bottom right, #1f2937, #1a2333);
+  border-radius: 8px;
+  width: 100%;
+}
+
+.book-page {
+  background-color: white;
+  padding: 30px;
+  width: 100%;
+  max-width: 250px;
+  min-height: 350px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+  margin: 15px;
+}
+
+.book-question {
+  font-size: 12px;
+  color: #333;
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+
+.book-answer {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  font-weight: bold;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  font-size: 11px;
+  color: #999;
+  font-weight: bold;
+}
+
+/* Add these new styles */
+.logo {
+  color: var(--text-color);
+  text-align: center;
+  font-size: 24px;
+  margin: 20px 0 30px;
+  font-weight: normal;
+}
+
+.add-photo-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: var(--text-color);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  margin: 20px 0;
+}
+
+.add-photo-btn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.photos-spacer {
+  flex-grow: 1;
+}
+
+/* Update existing styles */
+.photos-view .progress-container {
+  margin-bottom: 30px;
+}
+
+/* Cover view styles */
+.cover-container {
+  display: flex;
+  gap: 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+/* Form styles */
+.cover-form {
+  flex: 0 0 450px;
+}
+
+.form-group {
+  margin-bottom: 30px;
+}
+
+.form-group label {
+  display: block;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.cover-input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+.cover-input::placeholder {
+  color: #999;
+}
+
+.checkbox-group {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-group label {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Pattern grid */
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin: 30px 0;
+  max-width: 400px;
+}
+
+.pattern-item {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  width: 50px;
+  height: 50px;
+}
+
+.pattern-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pattern-item.active {
+  border-color: #1f2937;
+  box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.1);
+}
+
+/* Preview styles */
+.cover-preview {
+  flex: 0 0 600px;
+  margin-top: 40px;
+}
+
+.book-cover {
+  width: 600px;
+  height: 780px;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #333;
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.cover-text h1 {
+  font-size: 36px;
+  margin: 0;
+  font-weight: normal;
+  color: #333;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.cover-text p {
+  font-size: 14px;
+  margin: 0;
+  font-weight: normal;
+  color: #333;
+  width: 100%;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Add this to ensure names stay together */
+.names-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Add these new styles for the cover page */
+.back-btn {
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.cover-container {
+  display: flex;
+  gap: 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.cover-form {
+  flex: 0 0 450px;
+}
+
+.form-group {
+  margin-bottom: 30px;
+}
+
+.form-group label {
+  display: block;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.cover-input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+.cover-input::placeholder {
+  color: #999;
+}
+
+.checkbox-group {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-group label {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin: 30px 0;
+  max-width: 400px;
+}
+
+.pattern-item {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  width: 50px;
+  height: 50px;
+}
+
+.pattern-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pattern-item.active {
+  border-color: #1f2937;
+  box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.1);
+}
+
+.save-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #1e2532;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Update preview styles */
+.cover-preview {
+  flex: 0 0 600px;
+  margin-top: 40px;
+}
+
+.book-cover {
+  width: 600px;
+  height: 780px;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
