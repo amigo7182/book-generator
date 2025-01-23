@@ -137,7 +137,7 @@ const questions = {
     `;
   
     try {
-      const response = await fetch("http://localhost:3000/api/chat", {
+      const response = await fetch("http://45.55.252.62/api/api/chat", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
