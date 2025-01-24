@@ -796,6 +796,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Add this near your other button handlers
   const exitBtn = document.querySelector(".sidebar-btn:nth-child(4)");
   exitBtn.addEventListener("click", function () {
+    deleteCookie('token');
     window.location.href = "login.html";
   });
 });
