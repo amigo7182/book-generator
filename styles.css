@@ -156,7 +156,10 @@ body {
   border-radius: 8px;
   padding: 20px;
   color: var(--text-color);
+  display: flex;
+  flex-direction: column;
 }
+
 
 .answer-section {
   background-color: var(--input-bg);
@@ -167,14 +170,22 @@ body {
 
 .question-header {
   font-size: 14px;
-  margin-bottom: 8px;
+  opacity: 0.8;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Adjust spacing between number and text */
+}
+.question-header span {
+  font-size: 14px;
+  font-weight: normal;
   opacity: 0.8;
 }
-
 .question-text {
   font-size: 18px;
-  margin-bottom: 0;
+  margin-top: 5px;
   line-height: 1.4;
+  font-weight: bold;
 }
 
 .answer-label {
@@ -194,7 +205,13 @@ body {
   color: #666;
   -ms-overflow-style: none;
   scrollbar-width: none;
+  white-space: pre-wrap;  /* Preserve line breaks */
+  word-wrap: break-word;
 }
+
+
+
+
 
 .answer-input::placeholder {
   color: #999;
@@ -318,17 +335,23 @@ body {
   background: linear-gradient(to bottom right, #1f2937, #1a2333);
   border-radius: 8px;
   width: 100%;
+  height: 350px; /* Ensures uniform height */
+  overflow: hidden; /* Prevents layout shifts */
+  align-items: center; /* Centers text */
 }
+
 
 .book-page {
   background-color: white;
   padding: 30px;
   width: 100%;
-  max-width: 250px;
+  max-width: 250px; /* Ensures the page doesn't stretch */
   min-height: 350px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   position: relative;
   margin: 15px;
+  word-wrap: break-word; /* Ensures long words wrap correctly */
+  overflow-wrap: break-word;
 }
 
 .book-question {
@@ -342,7 +365,9 @@ body {
   font-size: 13px;
   color: #666;
   line-height: 1.5;
-  font-weight: bold;
+  white-space: pre-wrap; /* Preserve spaces and line breaks */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 .page-number {

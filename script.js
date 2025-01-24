@@ -596,6 +596,14 @@ document.addEventListener("DOMContentLoaded", function () {
       number: 146,
       text: "What's the most important thing you would want to tell your mom if you knew you only had one chance?",
     },
+    {
+      number: 147,
+      text: "What day in your mother's life would you like to live?",
+    },
+    {
+      number: 148,
+      text: "Lastly, is there anything to add at the end?",
+    },
   ];
 
   // Load saved state when page initializes
@@ -776,6 +784,10 @@ document.addEventListener("DOMContentLoaded", function () {
   changeCoverBtn.addEventListener("click", function () {
     window.location.href = "cover.html";
   });
+  document.querySelector(".save-btn").addEventListener("click", function() {
+    let userInput = document.querySelector(".answer-input").value;
+    document.querySelector(".book-answer").innerHTML = userInput.replace(/\n/g, "<br>"); // Convert new lines to HTML breaks
+});
 
   // Add this near your other button handlers
   const exitBtn = document.querySelector(".sidebar-btn:nth-child(4)");
