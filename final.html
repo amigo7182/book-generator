@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YozBooks</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="questions-view">
+        <div class="sidebar">
+          <div class="progress-container">
+            <div class="progress-text">8 pages completed</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 40%"></div>
+            </div>
+          </div>
+
+          <div class="questions-list">
+            <div class="questions-list">
+              <div class="question-item">1. Introduce yourself: what is your name, to whom and why did you decide to dedicate this book?</div>
+              <div class="question-item">2. How old was your father when you were born? Tell us about your birthday.</div>
+              <div class="question-item">3. The word "father" is only 6 letters. But what do they mean to you?</div>
+              <div class="question-item">4. What does a father's love mean to you?</div>
+              <div class="question-item">5. How do you express your love and gratitude to your father in your daily life?</div>
+          </div>
+          
+
+
+          </div>
+
+          <div class="bottom-buttons">
+            <button class="sidebar-btn">Go to Photos</button>
+            <button class="sidebar-btn">Change Cover</button>
+            <button class="sidebar-btn">Finish Book</button>
+            <button class="sidebar-btn">Exit Mode</button>
+          </div>
+        </div>
+
+        <div class="main-content">
+          <div class="question-card">
+            <div class="question-answer-wrapper">
+              <div class="question-section">
+                <div class="question-header">Question 1</div>
+                <div class="question-text">What is your father's name?</div>
+              </div>
+
+              <div class="answer-section">
+                <div class="answer-label">Answer</div>
+                <textarea
+                  class="answer-input"
+                  placeholder="Write your answer here..."
+                ></textarea>
+                <button class="save-btn">Save</button>
+              </div>
+            </div>
+
+            <div class="preview-section">
+              <div class="preview-header">Preview</div>
+              <div class="book-preview">
+                <div class="book-page">
+                  <div class="book-question">What is your father's name?</div>
+                  <div class="book-answer">Your answer will appear here</div>
+                  <div class="page-number">1</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="navigation-arrows">
+              <button class="nav-arrow prev-arrow" disabled>‹</button>
+              <button class="nav-arrow next-arrow">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="final.js"></script>
+  </body>
+</html>

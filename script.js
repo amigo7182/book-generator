@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
+  var token = getCookie('token');
+  if (!token){
+    window.location.href = "login.html";
+  }
   const questionItems = document.querySelectorAll(".question-item");
   const questionCard = document.querySelector(".question-card");
   const prevArrow = questionCard.querySelector(".prev-arrow");

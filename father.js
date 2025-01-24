@@ -764,12 +764,15 @@ document.addEventListener("DOMContentLoaded", function () {
       photosProgressText.textContent = `${completedCount} pages completed`;
   
       // Add click handler for Change Cover button in photos view
-      const photosChangeCoverBtn = photosView.querySelector(
-        ".sidebar-btn:nth-child(2)"
-      );
-      photosChangeCoverBtn.addEventListener("click", function () {
-        window.location.href = "cover.html";
-      });
+      document.querySelectorAll(".sidebar-btn").forEach(btn => {
+        if (btn.textContent.includes("Change Cover")) {
+            btn.addEventListener("click", function() {
+                console.log("Redirecting to cover.html...");
+                window.location.href = "cover.html";
+            });
+        }
+    });
+    
     });
   
     // Handle going back to questions
