@@ -875,12 +875,14 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   async function saveBookToDb(answer) {
+    const token = localStorage.getItem('token');
+    console.log(token)
     try {
       const response = await fetch(`${CONFIG.API_URL}/api/books/save`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": localStorage.getItem('token')
+          "Authorization": token
         },
         body: JSON.stringify({ answer }),
       });
