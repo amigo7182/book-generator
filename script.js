@@ -1,8 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-  var token = getCookie('token');
-  if (!token){
-    window.location.href = "login.html";
-  }
   const questionItems = document.querySelectorAll(".question-item");
   const questionCard = document.querySelector(".question-card");
   const prevArrow = questionCard.querySelector(".prev-arrow");
@@ -796,7 +792,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // Add this near your other button handlers
   const exitBtn = document.querySelector(".sidebar-btn:nth-child(4)");
   exitBtn.addEventListener("click", function () {
-    deleteCookie('token');
     window.location.href = "login.html";
   });
 });

@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const response = await fetch("http://45.55.252.62/api/api/login", {
+      const response = await fetch(`${CONFIG.API_URL}/api/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = await response.json();
 
       if (response.ok) {
-        setCookie('token', `Bearer ${data.token}`, 1)
+        localStorage.setItem('token', `Bearer ${data.token}`)
         if (data.user.relationship === "mother") {
           window.location.href = "mother.html";
         } else if (data.user.relationship === "father") {

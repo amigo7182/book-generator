@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
+  var token = localStorage.getItem('token');
+  if (!token){
+    window.location.href = "login.html";
+  }
     const questionItems = document.querySelectorAll(".question-item");
     const questionCard = document.querySelector(".question-card");
     const prevArrow = questionCard.querySelector(".prev-arrow");
@@ -734,7 +738,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const goToPhotosBtn = document.querySelector(".sidebar-btn:nth-child(1)");
     const questionsView = document.querySelector(".questions-view");
     const photosView = document.querySelector(".photos-view");
-  
+    const finishBookBtn = document.querySelector(".finish-book");
+
     // Add this function to calculate progress
     function getCompletedPagesCount() {
       const savedAnswers = [];
@@ -792,7 +797,119 @@ document.addEventListener("DOMContentLoaded", function () {
     // Add this near your other button handlers
     const exitBtn = document.querySelector(".sidebar-btn:nth-child(4)");
     exitBtn.addEventListener("click", function () {
+      localStorage.removeItem('token');
       window.location.href = "login.html";
     });
+
+  finishBookBtn.addEventListener("click", function () {
+    let answers = {};
+
+    for (let i = 0; i < localStorage.length; i++) {
+      let key = localStorage.key(i);
+
+      if (key.startsWith("question_")) {
+        let index = key.replace("question_", "");
+        answers[index] = localStorage.getItem(key);
+      }
+    }
+
+    if (Object.keys(answers).length >= 3) {
+      generateBook(answers)
+    }else{
+      alert('You should more answer then 3');
+    }
+
+  });
+
+  async function generateBook(answers) {
+    const prompt = `
+      Imagine you are the greatest writer in the world, tasked with crafting an extraordinary book about my mother. 
+  
+      Your primary focus should be to preserve the content, essence, and main details of my original responses while refining grammar, punctuation, and enhancing stylistic flow where necessary.
+  
+      Write the book as if it is personally addressed from me to my mother.
+  
+      Each answer to a question should begin on a new page, with a question as a header.
+  
+      Now, using the provided questions and answers, transform them into a well-written book based on the following answers:
+      ${Object.entries(answers)
+        .map(
+            ([index, answer]) =>
+                `Q: ${questions[index].text}\nA: ${answer}\n`
+        )
+        .join("\n")}
+    `;
+
+    try {
+      const response = await fetch(`${CONFIG.API_URL}/api/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": localStorage.getItem('token')
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) throw new Error("Failed to fetch response");
+
+      const data = await response.json();
+
+      if (data.choices && data.choices.length > 0) {
+        const fullText = data.choices[0].message.content.trim();
+
+        const saveToDb = await saveBookToDb(fullText);
+        if (saveToDb) {
+          generatedPages = splitIntoPages(fullText, 2000);
+          localStorage.setItem("generatedBook", JSON.stringify(generatedPages));
+          window.location.href = "book.html";
+        }else{
+          alert('Something wrong API WHEN save to DB!')
+        }
+      } else {
+        alert("No response from AI. Try again.");
+      }
+    } catch (error) {
+      console.error("Error generating book:", error);
+      alert("Failed to generate book. Please try again.");
+    }
+  }
+
+  async function saveBookToDb(answer) {
+    try {
+      const response = await fetch(`${CONFIG.API_URL}/api/books/save`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": localStorage.getItem('token')
+        },
+        body: JSON.stringify({ answer }),
+      });
+      return response.ok;
+    } catch (error) {
+      return false
+    }
+
+  }
+
+  function splitIntoPages(text, pageSize) {
+    const pages = [];
+    const words = text.split(" ");
+    let currentPageText = "";
+
+    words.forEach((word) => {
+      if (currentPageText.length + word.length + 1 > pageSize) {
+        pages.push(currentPageText.trim());
+        currentPageText = "";
+      }
+      currentPageText += `${word} `;
+    });
+
+    if (currentPageText.trim()) {
+      pages.push(currentPageText.trim());
+    }
+
+    return pages;
+  }
+
   });
   
