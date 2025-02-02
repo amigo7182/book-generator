@@ -875,6 +875,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   async function saveBookToDb(answer) {
+    await new Promise(resolve => setTimeout(resolve, 500));
     const token = localStorage.getItem('token');
     console.log(token)
     try {
