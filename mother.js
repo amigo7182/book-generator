@@ -766,7 +766,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ".sidebar-btn:nth-child(2)"
       );
       photosChangeCoverBtn.addEventListener("click", function () {
-        window.location.href = "cover.html";
+        window.location.href = "cover_mother.html";
       });
     });
   
@@ -782,7 +782,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Add this after initializing other buttons
     const changeCoverBtn = document.querySelector(".sidebar-btn:nth-child(2)");
     changeCoverBtn.addEventListener("click", function () {
-      window.location.href = "cover.html";
+      window.location.href = "cover_mother.html";
     });
     document.querySelector(".save-btn").addEventListener("click", function() {
       let userInput = document.querySelector(".answer-input").value;

@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const backBtn = document.querySelector(".back-btn");
   if (backBtn) {
     backBtn.addEventListener("click", function () {
-      window.location.href = "test.html";
+      window.location.href = "javascript:window.history.back();";
     });
   }
 
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
       localStorage.setItem("coverData", JSON.stringify(coverData));
 
       // Redirect back to questions page
-      window.location.href = "test.html";
+      window.location.href = "javascript:window.history.back()";
     });
   }
 

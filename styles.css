@@ -673,3 +673,19 @@ body {
   position: relative;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
+.completed {
+  background-color: #4A4A4A; /* Light green background */
+  border-left: 4px solid #6f7871; /* Green highlight */
+  font-weight: bold;
+}
+
+.active {
+  background-color: #6f7871; /* Grey background for active question */
+}
+.question-item.completed::after {
+  content: " ✔";
+  font-weight: bold;
+  color: green;
+  margin-left: 10px;
+}
+

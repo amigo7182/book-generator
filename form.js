@@ -123,11 +123,15 @@ const questions = {
   // Generate the book
   async function generateBook() {
     const prompt = `
-      Let's imagine you are the best writer in the world and are tasked with writing a book about ${selectedRelationship}.
-      The book should be highly descriptive, include multiple chapters, and aim for at least 80,000 words. Provide in-depth narratives, engaging dialogues, and vivid imagery.
-      Write a book in a style such that it is addressed from me to my ${selectedRelationship}. 
-      Start each chapter from a new line and make a chapter name as a header.
-      Write a detailed, heartfelt 150-200 page book based on the following questions and answers:
+      Imagine you are the greatest writer in the world, tasked with crafting an extraordinary book about my ${selectedRelationship}. 
+  
+      Your primary focus should be to preserve the content, essence, and main details of my original responses while refining grammar, punctuation, and enhancing stylistic flow where necessary.
+  
+      Write the book as if it is personally addressed from me to my ${selectedRelationship}.
+  
+      Each answer to a question should begin on a new page, with a question as a header.
+  
+      Now, using the provided questions and answers, transform them into a well-written book based on the following answers:
       ${Object.entries(answers)
         .map(
           ([index, answer]) =>
@@ -137,7 +141,7 @@ const questions = {
     `;
   
     try {
-      const response = await fetch("http://45.55.252.62/api/api/chat", {
+      const response = await fetch("http://localhost:3000/api/chat", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -152,10 +156,10 @@ const questions = {
       if (data.choices && data.choices.length > 0) {
         const fullText = data.choices[0].message.content.trim();
         generatedPages = splitIntoPages(fullText, 2000); // ~2000 characters per page
-        displayPage(0);
   
-        questionsForm.style.display = "none";
-        bookContainer.style.display = "block";
+        // Save book in localStorage and redirect to book.html
+        localStorage.setItem("generatedBook", JSON.stringify(generatedPages));
+        window.location.href = "book.html";
       } else {
         alert("No response from AI. Try again.");
       }
@@ -164,6 +168,7 @@ const questions = {
       alert("Failed to generate book. Please try again.");
     }
   }
+  
   
   // Split the generated book into pages
   function splitIntoPages(text, pageSize) {

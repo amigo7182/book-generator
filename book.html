@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generated Book</title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body>
+  <header>
+    <h1>Your Personalized Book</h1>
+  </header>
+
+  <main>
+    <div id="book-container">
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress"></div>
+        </div>
+        <div class="progress-text" id="page-tracker">Page 1</div>
+      </div>
+
+      <div id="page-content" class="preview-box"></div>
+      <textarea id="editor" class="editor"></textarea>
+
+      <!-- Pagination Buttons -->
+      <div class="navigation-buttons">
+        <button id="prev-page" class="prev-button">Previous Page</button>
+        <button id="next-page" class="next-button">Next Page</button>
+        <button id="edit-toggle" class="edit-button">Edit Page</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Interactive Questionnaire</p>
+  </footer>
+
+  <script src="book.js"></script>
+</body>
+</html>
