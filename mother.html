@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>comabooks</title>
+    <title>YozBooks</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -171,7 +171,7 @@
           </div>
 
           <div class="bottom-buttons">
-            <button class="sidebar-btn">Go to Photos</button>
+            <button class="sidebar-btn">Go To Photos</button>
             <button class="sidebar-btn">Change Cover</button>
             <button class="sidebar-btn finish-book">Finish Book</button>
             <button class="sidebar-btn">Exit Mode</button>
@@ -223,43 +223,40 @@
       </div>
 
       <!-- Photos view (initially hidden) -->
-      <div class="photos-view" style="display: none">
-        <!-- Left sidebar -->
-        <div class="sidebar">
-          <h1 class="logo">YozBooks</h1>
+      <!-- Photos view (initially hidden) -->
+<div class="photos-view" style="display: none">
+  <div class="sidebar">
+    <h1 class="logo">YozBooks</h1>
 
-          <div class="progress-container">
-            <div class="progress-bar">
-              <div class="progress-fill" style="width: 40%"></div>
-            </div>
-            <div class="progress-text">8 pages completed</div>
-          </div>
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 40%"></div>
+      </div>
+      <div class="progress-text">8 pages completed</div>
+    </div>
 
-          <button class="add-photo-btn">+ Add photo</button>
+    <!-- File input for photo upload -->
 
-          <div class="photos-spacer"></div>
+    <div class="photos-spacer"></div>
 
-          <div class="bottom-buttons">
-            <button class="sidebar-btn">Go to Questions</button>
-            <button class="sidebar-btn">Change Cover</button>
-            <button class="sidebar-btn finish-book">Finish Book</button>
-            <button class="sidebar-btn">Exit Mode</button>
-          </div>
-        </div>
+    <div class="bottom-buttons">
+      <button class="sidebar-btn" id="goToQuestions">Go to Questions</button>
+      <button class="sidebar-btn" id="changeCover">Change Cover</button>
+      <button class="sidebar-btn finish-book">Finish Book</button>
+      <button class="sidebar-btn" id="exitMode">Exit Mode</button>
+    </div>
+  </div>
+</div>
 
-        <!-- Main content area -->
-        <div class="main-content">
-          <div
-            class="photos-container"
-            style="max-width: 500px; margin-left: 250px"
-          >
-            <!-- Photo content will go here -->
-            <div
-              class="empty-photos-message"
-              style="text-align: center; color: #666; margin-top: 100px"
-            >
-              No photos added yet
-            </div>
+
+
+<div class="main-content">
+  <input type="file" id="photoInput" accept="image/*" multiple style="display: none;" />
+<button id="uploadPhotosBtn">Upload Photos</button>
+<div id="photoPreviewContainer"></div>
+
+</div>
+
           </div>
         </div>
       </div>

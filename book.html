@@ -1,41 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Generated Book</title>
-  <link rel="stylesheet" href="form.css">
-</head>
-<body>
-  <header>
-    <h1>Your Personalized Book</h1>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Personalized Book</title>
+    <!-- Use the provided styles.css so that the preview looks like father.html -->
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Optional custom styles for the book container */
+      .book-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: linear-gradient(to bottom right, #1f2937, #1a2333);
+  border-radius: 8px;
+  width: 100%;
+  height: 500px; /* increased height */
+  overflow: hidden;
+}
 
-  <main>
-    <div id="book-container">
-      <div class="progress-container">
-        <div class="progress-bar">
-          <div class="progress"></div>
+.book-page {
+  background-color: white;
+  padding: 30px;
+  width: 100%;
+  max-width: 500px;  /* increased max width */
+  min-height: 500px; /* increased min height */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+  margin: 15px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+      .book-page,
+    .book-page * {
+      color: black !important;
+        }
+      #book-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+        text-align: center;
+      }
+      header {
+        text-align: center;
+        padding: 20px;
+        background-color: var(--sidebar-bg);
+        color: var(--text-color);
+      }
+      footer {
+        text-align: center;
+        padding: 20px;
+        background-color: var(--sidebar-bg);
+        color: var(--text-color);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Your Personalized Book</h1>
+    </header>
+
+    <main>
+      <div id="book-container">
+        <!-- Preview section that now doubles as the editing area -->
+        <div class="preview-section">
+          <div class="preview-header">Preview</div>
+          <div class="book-preview">
+            <div class="book-page" id="book-page">
+              <div class="book-question" id="book-question">
+                How Old Was Your Mother When You Were Born? Tell Us About Your Birthday.
+              </div>
+              <div class="book-answer" id="book-answer">
+                Your answer will appear here.
+              </div>
+              <div class="page-number" id="page-number">1</div>
+            </div>
+            
+          </div>
         </div>
-        <div class="progress-text" id="page-tracker">Page 1</div>
+
+        <!-- Navigation arrows -->
+        <div class="navigation-arrows">
+          <button id="prev-page" class="nav-arrow">‹</button>
+          <button id="edit-toggle" class="nav-arrow">Edit Page</button>
+          <button id="next-page" class="nav-arrow">›</button>
+        </div>
       </div>
+    </main>
 
-      <div id="page-content" class="preview-box"></div>
-      <textarea id="editor" class="editor"></textarea>
+    <footer>
+      <p>&copy; 2024 Interactive Questionnaire</p>
+    </footer>
 
-      <!-- Pagination Buttons -->
-      <div class="navigation-buttons">
-        <button id="prev-page" class="prev-button">Previous Page</button>
-        <button id="next-page" class="next-button">Next Page</button>
-        <button id="edit-toggle" class="edit-button">Edit Page</button>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <p>&copy; 2024 Interactive Questionnaire</p>
-  </footer>
-
-  <script src="book.js"></script>
-</body>
+    <!-- Include the updated JavaScript -->
+    <script src="book.js"></script>
+  </body>
 </html>

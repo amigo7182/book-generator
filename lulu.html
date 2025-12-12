@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Lulu Project Creation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Create Lulu Project</h1>
+    <form id="luluForm">
+      <label for="title">Project Title:</label>
+      <input type="text" id="title" name="title" required>
+
+      <label for="description">Project Description:</label>
+      <textarea id="description" name="description" rows="4" required></textarea>
+
+      <label for="authToken">Auth Token:</label>
+      <input type="text" id="authToken" name="authToken" placeholder="Enter your auth token" required>
+
+      <button type="submit">Create Project</button>
+    </form>
+    <h2>Response</h2>
+    <pre id="response"></pre>
+  </div>
+
+  <script>
+    // Wait for the DOM to load
+    document.getElementById("luluForm").addEventListener("submit", async function(event) {
+      event.preventDefault(); // Prevent the form from submitting normally
+
+      // Retrieve values from the form fields
+      const title = document.getElementById("title").value;
+      const description = document.getElementById("description").value;
+      const authToken = document.getElementById("authToken").value;
+
+      // Build the payload
+      const payload = {
+        title: title,
+        description: description
+      };
+
+      try {
+        // Make the POST request to your backend Lulu endpoint
+        const response = await fetch("http://localhost:3000/api/lulu/create-project", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${authToken}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        // Parse the JSON response
+        const data = await response.json();
+
+        // Display the response in the <pre> element
+        document.getElementById("response").textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("response").textContent = "Error: " + error;
+      }
+    });
+  </script>
+</body>
+</html>

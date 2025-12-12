@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let currentQuestionIndex = 0;
     let completedQuestions = new Set(); // Track completed questions
   
+  
     // Complete questions array with all questions
     const questions = [
       {
@@ -26,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       {
         number: 3,
-        text: 'The word "mother" is only 5 letters. But what do they mean to you?',
+        text: 'The word "mother" is only 6 letters. But what do they mean to you?',
       },
       {
         number: 4,
@@ -751,29 +752,146 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       return savedAnswers.length;
     }
+    document.addEventListener("DOMContentLoaded", function () {
+      var token = localStorage.getItem('token');
+      if (!token) {
+          window.location.href = "login.html";
+      }
+  
+      const goToPhotosBtn = document.querySelector(".sidebar-btn:nth-child(1)");
+      const goToQuestionsBtn = document.getElementById("goToQuestions");
+      const questionsView = document.querySelector(".questions-view");
+      const photosView = document.querySelector(".photos-view");
+      const openFileInput = document.getElementById("openFileInput");
+      const uploadPhotosBtn = document.getElementById("uploadPhotosBtn");
+      const photoInput = document.getElementById("photoInput");
+      const photoPreview = document.getElementById("photoPreview");
+  
+      let selectedPhotos = [];
+  
+      // Show Photos View and Hide Questions View
+      goToPhotosBtn.addEventListener("click", function () {
+          questionsView.style.display = "none";
+          photosView.style.display = "flex";
+      });
+  
+      // Return to Questions View
+      goToQuestionsBtn.addEventListener("click", function () {
+          photosView.style.display = "none";
+          questionsView.style.display = "flex";
+      });
+  
+      // Open File Input when clicking "Add Photo" button
+      openFileInput.addEventListener("click", function () {
+          photoInput.click();
+      });
+  
+      // Handle file selection
+      photoInput.addEventListener("change", function (event) {
+          const files = Array.from(event.target.files);
+          selectedPhotos = [...selectedPhotos, ...files];
+  
+          updatePhotoPreview();
+      });
+  
+      function updatePhotoPreview() {
+          photoPreview.innerHTML = ""; // Clear previous images
+  
+          if (selectedPhotos.length === 0) {
+              photoPreview.innerHTML = `<div class="empty-photos-message" style="text-align: center; color: #666; margin-top: 100px">
+                  No photos added yet
+              </div>`;
+              return;
+          }
+  
+          selectedPhotos.forEach((file, index) => {
+              const reader = new FileReader();
+              reader.onload = function (e) {
+                  const imgElement = document.createElement("img");
+                  imgElement.src = e.target.result;
+                  imgElement.classList.add("photo-thumbnail");
+                  imgElement.style.width = "100px";
+                  imgElement.style.margin = "5px";
+  
+                  photoPreview.appendChild(imgElement);
+              };
+              reader.readAsDataURL(file);
+          });
+      }
+  
+      // Upload selected photos to API
+      uploadPhotosBtn.addEventListener("click", async function () {
+          if (selectedPhotos.length === 0) {
+              alert("No photos selected!");
+              return;
+          }
+  
+          const formData = new FormData();
+          selectedPhotos.forEach((file, index) => {
+              formData.append(`photo_${index}`, file);
+          });
+  
+          try {
+              const response = await fetch(`${CONFIG.API_URL}/api/chat`, {
+                  method: "POST",
+                  headers: {
+                      "Authorization": localStorage.getItem('token')
+                  },
+                  body: formData
+              });
+  
+              if (!response.ok) {
+                  throw new Error("Failed to upload photos");
+              }
+  
+              const data = await response.json();
+              alert("Photos uploaded successfully!");
+              console.log("Server Response:", data);
+  
+          } catch (error) {
+              console.error("Upload Error:", error);
+              alert("Photo upload failed. Please try again.");
+          }
+      });
+  
+  });
   
     // Update progress bar when switching to photos view
     goToPhotosBtn.addEventListener("click", function () {
       document.querySelector(".questions-view").style.display = "none";
       document.querySelector(".photos-view").style.display = "flex";
-  
+    
       // Update progress in photos view
       const completedCount = getCompletedPagesCount();
       const photosProgressFill = photosView.querySelector(".progress-fill");
       const photosProgressText = photosView.querySelector(".progress-text");
-  
+    
       const progressPercentage = (completedCount / questions.length) * 100;
       photosProgressFill.style.width = `${progressPercentage}%`;
       photosProgressText.textContent = `${completedCount} pages completed`;
-  
-      // Add click handler for Change Cover button in photos view
-      const photosChangeCoverBtn = photosView.querySelector(
-        ".sidebar-btn:nth-child(2)"
-      );
-      photosChangeCoverBtn.addEventListener("click", function () {
-        window.location.href = "cover_mother.html";
-      });
     });
+    
+    // goToPhotosBtn.addEventListener("click", function () {
+    //   document.querySelector(".questions-view").style.display = "none";
+    //   document.querySelector(".photos-view").style.display = "flex";
+  
+    //   // Update progress in photos view
+    //   const completedCount = getCompletedPagesCount();
+    //   const photosProgressFill = photosView.querySelector(".progress-fill");
+    //   const photosProgressText = photosView.querySelector(".progress-text");
+  
+    //   const progressPercentage = (completedCount / questions.length) * 100;
+    //   photosProgressFill.style.width = `${progressPercentage}%`;
+    //   photosProgressText.textContent = `${completedCount} pages completed`;
+  
+    //   // Add click handler for Change Cover button in photos view
+    //   const photosChangeCoverBtn = photosView.querySelector(
+    //     ".sidebar-btn:nth-child(2)"
+    //   );
+    //   photosChangeCoverBtn.addEventListener("click", function () {
+    //     window.location.href = "cover_mother.html";
+    //   });
+    // });
   
     // Handle going back to questions
     const goToQuestionsBtn = photosView.querySelector(
@@ -816,30 +934,35 @@ document.addEventListener("DOMContentLoaded", function () {
     if (Object.keys(answers).length >= 3) {
       generateBook(answers)
     }else{
-      alert('You should more answer then 3');
+      alert('You should answer more questions');
     }
 
   });
 
   async function generateBook(answers) {
+    // Build your prompt string using a unique delimiter ("%%PAGE_BREAK%%")
     const prompt = `
-      Imagine you are the greatest writer in the world, tasked with crafting an extraordinary book about my mother. 
-  
-      Your primary focus should be to preserve the content, essence, and main details of my original responses while refining grammar, punctuation, and enhancing stylistic flow where necessary.
-  
-      Write the book as if it is personally addressed from me to my mother.
-  
-      Each answer to a question should begin on a new page, with a question as a header.
-  
-      Now, using the provided questions and answers, transform them into a well-written book based on the following answers:
-      ${Object.entries(answers)
-        .map(
-            ([index, answer]) =>
-                `Q: ${questions[index].text}\nA: ${answer}\n`
-        )
-        .join("\n")}
-    `;
+Imagine you are the greatest writer in the world, tasked with crafting an extraordinary book about my mother.
+Your primary focus should be to preserve the essence and details of my original responses while refining grammar and enhancing the style.
+Write the book as if it is personally addressed from me to my mother.
 
+After each Question and Answer pair, on a new line, insert exactly this delimiter: %%PAGE_BREAK%%
+This delimiter must appear after every pair, ensuring that each pair is on its own page.
+Now, using the provided questions and answers, transform them into a well-written book:
+${Object.entries(answers)
+  .map(([key, answer]) => {
+    const index = parseInt(key, 10);
+    if (!isNaN(index) && questions[index]) {
+      return `Q: ${questions[index].text}\nA: ${answer}\n%%PAGE_BREAK%%`;
+    } else {
+      return "";
+    }
+  })
+  .filter(line => line.trim() !== "")
+  .join("\n")}
+`;
+
+  
     try {
       const response = await fetch(`${CONFIG.API_URL}/api/chat`, {
         method: "POST",
@@ -849,21 +972,27 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         body: JSON.stringify({ prompt }),
       });
-
+  
       if (!response.ok) throw new Error("Failed to fetch response");
-
+  
       const data = await response.json();
-
+  
       if (data.choices && data.choices.length > 0) {
         const fullText = data.choices[0].message.content.trim();
-
+  
+        // Save the full text to your database, if applicable.
         const saveToDb = await saveBookToDb(fullText);
         if (saveToDb) {
-          generatedPages = splitIntoPages(fullText, 2000);
+          // Split the generated text by the custom delimiter.
+          generatedPages = fullText
+            .split("%%PAGE_BREAK%%")
+            .map(page => page.trim())
+            .filter(page => page.length > 0);
+  
           localStorage.setItem("generatedBook", JSON.stringify(generatedPages));
           window.location.href = "book.html";
-        }else{
-          alert('Something wrong API WHEN save to DB!')
+        } else {
+          alert('Something went wrong when saving to the database!');
         }
       } else {
         alert("No response from AI. Try again.");
@@ -873,6 +1002,8 @@ document.addEventListener("DOMContentLoaded", function () {
       alert("Failed to generate book. Please try again.");
     }
   }
+  
+  
 
   async function saveBookToDb(answer) {
     try {
